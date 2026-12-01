@@ -4,7 +4,7 @@
   "out": "docs/api",
   "tsconfig": "tsconfig.build.json",
   "treatWarningsAsErrors": true,
-  "highlightLanguages": ["bash", "console", "json", "powershell", "sh", "typescript"],
+  "highlightLanguages": ["bash", "console", "js", "json", "powershell", "sh", "typescript"],
   "validation": {
     "notExported": true,
     "invalidLink": true,

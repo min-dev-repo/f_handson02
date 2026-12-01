@@ -4,7 +4,7 @@ Guidance for AI agents and contributors working in this repository.
 
 ## Project overview
 
-`wordstat` is a TypeScript (ESM, Node.js) CLI and library. It reports line, word, and character counts and the most frequent words in a text. The public library API is exported from `src/index.ts`, and the CLI entry point is `src/cli.ts`. See `docs/architecture.md` for the module layout.
+`wordstat` is a TypeScript (ESM, Node.js) CLI and library. It reports line, word, and character counts and the most frequent words in a text. The library also exports `isSessionValid`, a session-expiry check in `src/auth/session.ts`. The public library API is exported from `src/index.ts`, and the CLI entry point is `src/cli.ts`. See `docs/architecture.md` for the module layout.
 
 ## Setup
 
