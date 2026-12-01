@@ -1,0 +1,71 @@
+{
+  "name": "f-handson02",
+  "version": "0.1.0",
+  "description": "wordstat: a small CLI and library that reports line, word, and character counts and the most frequent words in a text.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "bin": {
+    "wordstat": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsx src/cli.ts",
+    "start": "node dist/cli.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "knip": "knip",
+    "dup": "jscpd",
+    "docs": "typedoc",
+    "check:todos": "node scripts/check-todos.mjs",
+    "check:large-files": "node scripts/check-large-files.mjs",
+    "check:agents-md": "node scripts/check-agents-md.mjs",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run test && npm run knip && npm run dup && npm run check:todos && npm run check:large-files && npm run check:agents-md && npm run docs",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{ts,js,mjs}": [
+      "eslint --fix --max-warnings=0",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml}": "prettier --write",
+    "*": [
+      "node scripts/check-large-files.mjs",
+      "node scripts/check-todos.mjs"
+    ]
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.7",
+    "eslint": "10.16.0",
+    "globals": "17.14.0",
+    "husky": "9.1.7",
+    "jscpd": "5.4.3",
+    "knip": "6.49.0",
+    "lint-staged": "16.4.0",
+    "prettier": "3.10.1",
+    "tsx": "4.23.15",
+    "typedoc": "0.28.20",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}
