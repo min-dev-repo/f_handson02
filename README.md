@@ -1,6 +1,6 @@
 # wordstat
 
-`wordstat` is a small TypeScript CLI and library. It reports line, word, and character counts plus the most frequent words in a text. It also serves as a reference project for agent-friendly tooling: strict types, linting, formatting, Git hooks, and generated API docs.
+`wordstat` is a small TypeScript CLI and library. It reports line, word, and character counts plus the most frequent words in a text. The library also includes a session-expiry check. It also serves as a reference project for agent-friendly tooling: strict types, linting, formatting, Git hooks, and generated API docs.
 
 ## Requirements
 
@@ -57,10 +57,18 @@ The CLI exits with `0` on success, `1` when the input cannot be read, and `2` fo
 As a library:
 
 ```ts
-import { analyze, formatStats } from 'f-handson02';
+import { analyze, formatStats, isSessionValid } from 'f-handson02';
 
 console.log(formatStats(analyze('the cat and the hat', 2)));
+
+// Pass only server-side or signature-verified session data; the check does not authenticate it.
+const now = Date.now();
+console.log(
+  isSessionValid({ createdAt: now - 60 * 60_000, lastActivityAt: now - 10 * 60_000 }, now),
+); // true
 ```
+
+`isSessionValid` returns `false` once a session has been idle for 30 minutes or is 12 hours old. It throws `MalformedSessionError` for malformed session data and `RangeError` for an invalid `now`.
 
 ## Development
 
